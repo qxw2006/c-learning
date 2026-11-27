@@ -1,0 +1,17 @@
+# 编译产物
+build/
+*.exe
+*.o
+*.obj
+
+# 调试/临时文件
+*.pdb
+*.ilk
+in.txt
+out.txt
+
+# 编辑器/系统
+.vs/
+*.swp
+Thumbs.db
+desktop.ini

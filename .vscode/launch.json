@@ -1,0 +1,33 @@
+{
+    // 按 F5 会先用 preLaunchTask 编译当前打开的 .c 文件，再启动 gdb 调试。
+    // 调试哪个文件，就把那个 .c 文件作为当前活动文件再按 F5。
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "▶ 运行当前文件（推荐：结果显示在下方终端）",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/Debug/${fileBasenameNoExtension}.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,   // false = 在 VS Code 下方终端里运行，程序结束后窗口不会消失
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "将反汇编风格设置为 Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "C/C++: g++ 编译到 build/Debug（与 F5 统一）"
+        }
+    ]
+}
